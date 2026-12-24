@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Monitoring Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">DISTRIBUTED SYSTEMS · IOT SIMULATION</div><h1>Car Monitoring Center</h1></div>
+  <div class="server-status"><span class="pulse"></span> Server Dashboard <b id="serverTime">--:--:--</b></div>
+</header>
+<main class="container">
+  <section class="summary-grid">
+    <article class="summary-card"><span>Ô tô đang hoạt động</span><strong id="carCount">0</strong><small>Client gửi dữ liệu cảm biến</small></article>
+    <article class="summary-card"><span>Cảnh báo</span><strong id="alertCount">0</strong><small>Sự kiện được ghi nhận</small></article>
+    <article class="summary-card"><span>Yêu cầu bảo dưỡng</span><strong id="maintenanceCount">0</strong><small>Tiếp nhận qua TCP</small></article>
+    <article class="summary-card"><span>Tin nhắn chờ</span><strong id="queueCount">0</strong><small>Hàng đợi ngoại tuyến</small></article>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><div class="eyebrow">LIVE STREAM · UDP</div><h2>Giám sát phương tiện</h2></div><span class="live"><i></i> LIVE</span></div>
+    <div id="carsGrid" class="cars-grid"><div class="empty">Chưa có ô tô gửi dữ liệu. Hãy khởi chạy Client.</div></div>
+  </section>
+
+  <section class="two-columns">
+    <section class="panel">
+      <div class="eyebrow">EVENT CENTER</div><h2>Cảnh báo hệ thống</h2>
+      <div id="events" class="list"><div class="empty">Chưa có cảnh báo.</div></div>
+    </section>
+    <section class="panel">
+      <div class="eyebrow">TCP REQUEST</div><h2>Yêu cầu bảo dưỡng</h2>
+      <div id="maintenance" class="list"><div class="empty">Chưa có yêu cầu.</div></div>
+    </section>
+  </section>
+
+  <section class="two-columns">
+    <section class="panel">
+      <div class="eyebrow">MESSAGE ORIENTED</div><h2>Gửi thông điệp</h2>
+      <form id="messageForm" class="form-grid">
+        <label>Người gửi<input id="sender" value="DASHBOARD" required></label>
+        <label>Người nhận<input id="recipient" placeholder="Ví dụ CAR002" required></label>
+        <label class="full">Nội dung<input id="content" placeholder="Nhập thông điệp..." required></label>
+        <label class="full">Cơ chế<select id="messageMode"><option value="direct">Direct Messaging (tạm thời)</option><option value="queue">Durable Queue (bền vững)</option></select></label>
+        <button class="primary full" type="submit">Gửi thông điệp</button>
+      </form>
+      <p id="messageResult" class="result"></p>
+      <h3>Đăng ký Publish–Subscribe</h3>
+      <form id="subscribeForm" class="inline-form"><input id="subscriberName" placeholder="Tên Subscriber, ví dụ MAINTENANCE" required><button type="submit">Đăng ký</button></form>
+      <div id="subscribers" class="chips"></div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">REMOTE PROCEDURE CALL</div><h2>Kiểm tra RPC</h2>
+      <form id="rpcForm" class="form-grid">
+        <label>Phép tính<select id="rpcMethod"><option value="average_speed">Tốc độ trung bình</option><option value="fuel_consumption">Tiêu thụ nhiên liệu</option><option value="estimated_travel_time">Thời gian di chuyển</option></select></label>
+        <label>Quãng đường (km)<input id="distance" type="number" min="0.01" step="any" value="100"></label>
+        <label id="timeField">Thời gian (giờ)<input id="time" type="number" min="0.01" step="any" value="2"></label>
+        <label id="fuelField" hidden>Nhiên liệu (lít)<input id="fuel" type="number" min="0" step="any" value="8"></label>
+        <label id="speedField" hidden>Tốc độ (km/h)<input id="speed" type="number" min="0.01" step="any" value="50"></label>
+        <button class="primary full" type="submit">Gọi hàm từ xa</button>
+      </form>
+      <div id="rpcResult" class="rpc-result">Kết quả RPC sẽ hiển thị tại đây.</div>
+    </section>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">MESSAGE LOG</div><h2>Lịch sử thông điệp</h2>
+    <div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Loại</th><th>Người gửi</th><th>Người nhận</th><th>Nội dung</th></tr></thead><tbody id="messageLog"><tr><td colspan="5" class="empty">Chưa có thông điệp.</td></tr></tbody></table></div>
+  </section>
+</main>
+<footer>Car Monitoring System · Python Socket · XML-RPC · Flask</footer>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
